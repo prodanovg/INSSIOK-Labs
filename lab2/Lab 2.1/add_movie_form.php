@@ -10,7 +10,14 @@
     <input type="text" name="title" id="title" required>
     <br />
     <label for="genre">Genre:</label>
-    <input type="text" name="genre" id="genre" required>
+    <select name="genre" id="genre">
+        <option value="">All genres</option>
+        <option value="Action">Action</option>
+        <option value="Comedy">Comedy</option>
+        <option value="Drama">Drama</option>
+        <option value="Horror">Horror</option>
+        <option value="Sci-Fi">Sci-Fi</option>
+    </select>
     <br />
     <label for="year">Year:</label>
     <input type="number" name="year" id="year" required>

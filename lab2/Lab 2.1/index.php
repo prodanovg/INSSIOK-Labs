@@ -1,17 +1,13 @@
 <?php
-
 include 'dbConnection.php';
 
 $db = connectDatabase();
 
-
-$result = $db->query("SELECT * FROM `movies`");
+$result = $db->query("SELECT * FROM movies");
 
 if (!$result) {
     die("Error fetching movies: " . $db->lastErrorMsg());
 }
-
-
 ?>
 
 <!DOCTYPE html>
@@ -37,10 +33,27 @@ if (!$result) {
 <body>
 <div style="display: flex; align-items: center; justify-content: space-between">
     <h1>Movies List</h1>
-    <a href="add_movie_form.php">
-        Add new movie
-    </a>
+    <a href="add_movie_form.php">Add new movie</a>
+    <br>
+    <form action="search.php" method="get" style="display:inline;">
+        <label for="search">Search:</label>
+        <input type="text" name="search" id="search" required>
+        <button type="submit">Search</button>
+    </form>
+    <form action="filter.php" method="get" style="display:inline;">
+        <label for="genre">Genre:</label>
+        <select name="genre" id="genre">
+            <option value="">All genres</option>
+            <option value="Action">Action</option>
+            <option value="Comedy">Comedy</option>
+            <option value="Drama">Drama</option>
+            <option value="Horror">Horror</option>
+            <option value="Sci-Fi">Sci-Fi</option>
+        </select>
+        <button type="submit">Filter</button>
+    </form>
 </div>
+
 <table>
     <thead>
     <tr>
@@ -55,26 +68,24 @@ if (!$result) {
     <?php if ($result): ?>
         <?php while ($movie = $result->fetchArray(SQLITE3_ASSOC)): ?>
             <tr>
-                <td><?php echo htmlspecialchars($movie['id']); ?></td>
-                <td><?php echo htmlspecialchars($movie['title']); ?></td>
-                <td><?php echo htmlspecialchars($movie['genre']); ?></td>
-                <td><?php echo htmlspecialchars($movie['year']); ?></td>
+                <td><?= htmlspecialchars($movie['id']) ?></td>
+                <td><?= htmlspecialchars($movie['title']) ?></td>
+                <td><?= htmlspecialchars($movie['genre']) ?></td>
+                <td><?= htmlspecialchars($movie['year']) ?></td>
                 <td>
                     <form action="delete_movie.php" method="post" style="display:inline;">
-                        <input type="hidden" name="id" value="<?php echo $movie['id']; ?>">
+                        <input type="hidden" name="id" value="<?= $movie['id'] ?>">
                         <button type="submit">Delete</button>
                     </form>
                     <form action="update_movie_form.php" method="get" style="display:inline;">
-                        <input type="hidden" name="id" value="<?php echo $movie['id']; ?>">
+                        <input type="hidden" name="id" value="<?= $movie['id'] ?>">
                         <button type="submit">Update</button>
                     </form>
                 </td>
             </tr>
         <?php endwhile; ?>
     <?php else: ?>
-        <tr>
-            <td colspan="5">No movies found.</td>
-        </tr>
+        <tr><td colspan="5">No movies found.</td></tr>
     <?php endif; ?>
     </tbody>
 </table>

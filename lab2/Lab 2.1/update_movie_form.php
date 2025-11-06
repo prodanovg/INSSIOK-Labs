@@ -32,8 +32,16 @@ if (isset($_GET['id'])) {
     <form action="update_movie.php" method="post">
         <input type="hidden" name="id" value="<?php echo htmlspecialchars($movie['id']); ?>">
         <label for="title">Title:</label>
-        <input type="text" name="title" value="<?php echo htmlspecialchars($movie['title']); ?>" required><br><br>
-        <label for="genre">Genre:</label>
+        <input type="text" name="title" value="<?php echo htmlspecialchars($movie['title']); ?>" required><br><br> <label for="genre">Genre:</label>
+<!--        <select name="genre" id="genre">-->
+<!--            <option value="--><?php //echo htmlspecialchars($movie['genre']); ?><!--">All genres</option>-->
+<!--            <option value="--><?php //echo htmlspecialchars($movie['genre']); ?><!--">Action</option>-->
+<!--            <option value="--><?php //echo htmlspecialchars($movie['genre']); ?><!--">Comedy</option>-->
+<!--            <option value="--><?php //echo htmlspecialchars($movie['genre']); ?><!--">Drama</option>-->
+<!--            <option value="--><?php //echo htmlspecialchars($movie['genre']); ?><!--">Horror</option>-->
+<!--            <option value="--><?php //echo htmlspecialchars($movie['genre']); ?><!--">Sci-Fi</option>-->
+<!--        </select>-->
+<!--        <br><br>-->
         <input type="text" name="genre" value="<?php echo htmlspecialchars($movie['genre']); ?>" required><br><br>
         <label for="year">Year:</label>
         <input type="number" name="year" value="<?php echo htmlspecialchars($movie['year']); ?>" required><br><br>
