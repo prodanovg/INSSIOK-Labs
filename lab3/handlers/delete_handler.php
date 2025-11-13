@@ -12,9 +12,26 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['id'])) {
     $id = intval($_POST['id']);
     $db = connectDatabase();
 
-    $stmt = $db->prepare("DELETE FROM cameras WHERE id = :id");
-    $stmt->bindValue(':id', $id, SQLITE3_INTEGER);
-    $stmt->execute();
+    $checkstmt = $db->prepare("SELECT date FROM cameras WHERE id = :id");
+    $checkstmt->bindValue(':id', $id, SQLITE3_INTEGER);
+    $checkstmt->execute();
+    $row = $checkstmt->fetch(PDO::FETCH_ASSOC);
+
+
+    if ($row && isset($row['date'])) {
+        $dbDate = new DateTime($row['date']);
+        $dateNow = new DateTime();
+        $dateDiff = $dateNow->diff($dbDate);
+        if ($dateDiff->days > 7 && $dbDate < $dateNow) {
+            echo "<script>alert('Ne moze da se izbrise');
+                  window.location.href='../index.php';</script>";
+            exit;
+        } else {
+            $stmt = $db->prepare("DELETE FROM cameras WHERE id = :id");
+            $stmt->bindValue(':id', $id, SQLITE3_INTEGER);
+            $stmt->execute();
+        }
+    }
 
     $db = null;
 
